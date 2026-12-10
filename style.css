@@ -465,15 +465,15 @@ h1, h2, h3, p { margin: 0; }
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 6px;
 }
 
 .tile {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  border-radius: 12px;
+  border-radius: 8px;
   background: var(--surface);
   overflow: hidden;
 }
@@ -502,9 +502,9 @@ h1, h2, h3, p { margin: 0; }
   justify-content: center;
   width: 100%;
   height: 100%;
-  padding: 8px;
+  padding: 4px;
   color: var(--ink);
-  font-size: 17px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1.3;
   text-align: center;
@@ -513,16 +513,23 @@ h1, h2, h3, p { margin: 0; }
 
 .tile-main:active { opacity: 0.75; }
 
+/* 上の細い線で分類の種類（食品／食品以外）がわかるようにする */
+.tile { border-top: 3px solid var(--none); }
+.tile.g-food { border-top-color: var(--food); }
+.tile.g-nonfood { border-top-color: var(--nonfood); }
+.tile.is-done { border-top-color: var(--done-mark); }
+
 .tile-name {
   display: flex;
   align-items: center;
-  gap: 4px;
-  min-height: 34px;
-  padding: 4px 8px;
+  gap: 2px;
+  min-height: 22px;
+  padding: 2px 4px;
   border: 0;
   background: transparent;
   color: var(--ink);
-  font-size: 13px;
+  font-size: 10px;
+  line-height: 1.2;
   text-align: left;
 }
 
@@ -535,11 +542,11 @@ h1, h2, h3, p { margin: 0; }
 
 .tile-stamp {
   flex: none;
-  padding: 0 3px;
-  border: 1.5px solid var(--stamp);
-  border-radius: 4px;
+  padding: 0 2px;
+  border: 1px solid var(--stamp);
+  border-radius: 3px;
   color: var(--stamp);
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 700;
   line-height: 1.4;
 }
@@ -556,9 +563,9 @@ h1, h2, h3, p { margin: 0; }
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 46px;
-  height: 46px;
-  margin: -23px 0 0 -23px;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
   border-radius: 50%;
   background: var(--done-mark);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
@@ -567,12 +574,12 @@ h1, h2, h3, p { margin: 0; }
 .tile.is-done .tile-check::after {
   content: "";
   position: absolute;
-  left: 16px;
-  top: 8px;
-  width: 11px;
-  height: 21px;
+  left: 10px;
+  top: 5px;
+  width: 8px;
+  height: 14px;
   border: solid #FFFFFF;
-  border-width: 0 4px 4px 0;
+  border-width: 0 3px 3px 0;
   transform: rotate(45deg);
 }
 

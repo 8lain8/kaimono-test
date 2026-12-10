@@ -371,7 +371,7 @@
   // 写真の一覧表示：写真をタップで「買った」切り替え、下の名前をタップで編集
   function renderTile(item) {
     const done = item.status === 'done';
-    const tile = el('li', { class: `tile${done ? ' is-done' : ''}`, 'data-id': item.id });
+    const tile = el('li', { class: `tile g-${catById(item.catId).group}${done ? ' is-done' : ''}`, 'data-id': item.id });
     const face = item.thumb
       ? Object.assign(el('img', { alt: '', decoding: 'async' }), { src: item.thumb })
       : el('span', { class: 'tile-noimg', text: item.name });
@@ -390,15 +390,24 @@
 
   function renderGroups(items) {
     const frag = document.createDocumentFragment();
+    if (state.meta.view === 'grid') {
+      // 写真の一覧は、分類の見出しで区切らず1つの面にぎっしり並べる（並び順は分類順のまま）
+      const order = new Map(sortedCats().map((c, i) => [c.id, i]));
+      const sorted = items.slice().sort((a, b) =>
+        (order.get(a.catId) ?? 999) - (order.get(b.catId) ?? 999) || a.createdAt - b.createdAt);
+      const tiles = el('ul', { class: 'tiles' });
+      sorted.forEach((it) => tiles.append(renderTile(it)));
+      frag.append(el('section', { class: 'group' }, tiles));
+      return frag;
+    }
     for (const cat of sortedCats()) {
       const own = items.filter((it) => it.catId === cat.id).sort((a, b) => a.createdAt - b.createdAt);
       if (!own.length) continue;
       const head = el('h2', { class: `group-head g-${cat.group}` },
         el('span', { text: cat.name }),
         el('span', { class: 'group-count', text: `${own.length}件` }));
-      const grid = state.meta.view === 'grid';
-      const rows = el('ul', { class: grid ? 'tiles' : 'rows' });
-      own.forEach((it) => rows.append(grid ? renderTile(it) : renderRow(it)));
+      const rows = el('ul', { class: 'rows' });
+      own.forEach((it) => rows.append(renderRow(it)));
       frag.append(el('section', { class: 'group' }, head, rows));
     }
     return frag;
